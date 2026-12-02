@@ -1,0 +1,21 @@
+﻿IF DB_ID(N'AutoCareDB') IS NULL
+BEGIN
+    CREATE DATABASE AutoCareDB;
+END;
+GO
+USE AutoCareDB;
+GO
+IF OBJECT_ID(N'dbo.Client',N'U') IS NULL
+BEGIN
+    CREATE TABLE dbo.Client (
+        IdClient INT IDENTITY(1,1) NOT NULL CONSTRAINT PK_Client PRIMARY KEY,
+        Nom NVARCHAR(100) NOT NULL, Prenom NVARCHAR(100) NOT NULL,
+        Telephone NVARCHAR(20) NOT NULL, Email NVARCHAR(150) NULL,
+        Adresse NVARCHAR(250) NULL,
+        DateCreation DATETIME2(0) NOT NULL CONSTRAINT DF_Client_DateCreation DEFAULT SYSDATETIME(),
+        CONSTRAINT CK_Client_Nom CHECK (LEN(LTRIM(RTRIM(Nom)))>0),
+        CONSTRAINT CK_Client_Prenom CHECK (LEN(LTRIM(RTRIM(Prenom)))>0),
+        CONSTRAINT CK_Client_Telephone CHECK (LEN(LTRIM(RTRIM(Telephone)))>0)
+    );
+END;
+GO

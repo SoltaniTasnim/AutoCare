@@ -1,0 +1,8 @@
+﻿USE AutoCareDB;
+GO
+IF COL_LENGTH(N'dbo.Client',N'Actif') IS NULL
+ ALTER TABLE dbo.Client ADD Actif BIT NOT NULL CONSTRAINT DF_Client_Actif DEFAULT(1) WITH VALUES;
+GO
+IF COL_LENGTH(N'dbo.Client',N'DateArchivage') IS NULL
+ ALTER TABLE dbo.Client ADD DateArchivage DATETIME2 NULL;
+GO

@@ -1,0 +1,22 @@
+# Visual Studio et sorties de compilation
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.pdb
+
+# Dépendances et outils restaurables
+/packages/
+/.autocare-tools/
+
+# Paramètres locaux et sauvegardes
+**/gmail.settings
+/.autocare-backup/
+*.bak
+*.mdf
+*.ldf
+
+# Exports locaux
+/output/
+
