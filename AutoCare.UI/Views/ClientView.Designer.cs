@@ -12,6 +12,9 @@
         #region Windows Form Designer generated code
         private void InitializeComponent()
         {
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             this.page = new System.Windows.Forms.TableLayoutPanel();
             this.entete = new System.Windows.Forms.TableLayoutPanel();
             this.lblRubrique = new System.Windows.Forms.Label();
@@ -22,6 +25,7 @@
             this.txtRecherche = new System.Windows.Forms.TextBox();
             this.btnRechercher = new System.Windows.Forms.Button();
             this.btnActualiser = new System.Windows.Forms.Button();
+            this.chkArchives = new System.Windows.Forms.CheckBox();
             this.contenu = new System.Windows.Forms.TableLayoutPanel();
             this.editeur = new System.Windows.Forms.TableLayoutPanel();
             this.lblSelection = new System.Windows.Forms.Label();
@@ -47,149 +51,259 @@
             this.lblListe = new System.Windows.Forms.Label();
             this.lblCompteur = new System.Windows.Forms.Label();
             this.grilleClients = new System.Windows.Forms.DataGridView();
-            System.Windows.Forms.DataGridViewCellStyle grilleClientsEntete = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle grilleClientsCellules = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle grilleClientsAlternance = new System.Windows.Forms.DataGridViewCellStyle();
-            this.grilleClientsColIdClient = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.grilleClientsColNom = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.grilleClientsColPrenom = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.grilleClientsColTelephone = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.grilleClientsColEmail = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.grilleClientsColDateCreation = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.grilleClientsColEtat = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.chkArchives = new System.Windows.Forms.CheckBox();
+            this.page.SuspendLayout();
+            this.entete.SuspendLayout();
+            this.outils.SuspendLayout();
+            this.contenu.SuspendLayout();
+            this.editeur.SuspendLayout();
+            this.zoneChamps.SuspendLayout();
+            this.champs.SuspendLayout();
+            this.actions.SuspendLayout();
+            this.liste.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.grilleClients)).BeginInit();
             this.SuspendLayout();
-            this.page.Name = "page";
-            this.page.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.page.Margin = new System.Windows.Forms.Padding(0);
+            // 
+            // page
+            // 
+            this.page.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(247)))), ((int)(((byte)(247)))));
             this.page.ColumnCount = 1;
-            this.page.RowCount = 4;
             this.page.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.page.Controls.Add(this.entete, 0, 0);
+            this.page.Controls.Add(this.lblEtat, 0, 3);
+            this.page.Controls.Add(this.outils, 0, 1);
+            this.page.Controls.Add(this.contenu, 0, 2);
+            this.page.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.page.Location = new System.Drawing.Point(0, 0);
+            this.page.Margin = new System.Windows.Forms.Padding(0);
+            this.page.Name = "page";
+            this.page.Padding = new System.Windows.Forms.Padding(24);
+            this.page.RowCount = 4;
             this.page.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 92F));
             this.page.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 60F));
             this.page.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.page.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 34F));
-            this.page.Padding = new System.Windows.Forms.Padding(24);
-            this.page.BackColor = System.Drawing.Color.FromArgb(244, 247, 247);
-            this.entete.Name = "entete";
-            this.entete.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.entete.Margin = new System.Windows.Forms.Padding(0);
+            this.page.Size = new System.Drawing.Size(1080, 800);
+            this.page.TabIndex = 0;
+            // 
+            // entete
+            // 
             this.entete.ColumnCount = 1;
-            this.entete.RowCount = 3;
             this.entete.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.entete.Controls.Add(this.lblRubrique, 0, 0);
+            this.entete.Controls.Add(this.lblTitre, 0, 1);
+            this.entete.Controls.Add(this.lblSousTitre, 0, 2);
+            this.entete.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.entete.Location = new System.Drawing.Point(24, 24);
+            this.entete.Margin = new System.Windows.Forms.Padding(0);
+            this.entete.Name = "entete";
+            this.entete.RowCount = 3;
             this.entete.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 19F));
             this.entete.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 42F));
             this.entete.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.lblRubrique.Name = "lblRubrique";
-            this.lblRubrique.Text = "AUTOCARE / ESPACE DE GESTION";
-            this.lblRubrique.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.entete.Size = new System.Drawing.Size(1032, 92);
+            this.entete.TabIndex = 0;
+            // 
+            // lblRubrique
+            // 
             this.lblRubrique.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblRubrique.ForeColor = System.Drawing.Color.FromArgb(103, 120, 127);
+            this.lblRubrique.Font = new System.Drawing.Font("Segoe UI", 8F, System.Drawing.FontStyle.Bold);
+            this.lblRubrique.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(103)))), ((int)(((byte)(120)))), ((int)(((byte)(127)))));
+            this.lblRubrique.Location = new System.Drawing.Point(3, 0);
+            this.lblRubrique.Name = "lblRubrique";
+            this.lblRubrique.Size = new System.Drawing.Size(1026, 19);
+            this.lblRubrique.TabIndex = 0;
+            this.lblRubrique.Text = "AUTOCARE / ESPACE DE GESTION";
             this.lblRubrique.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.entete.Controls.Add(this.lblRubrique, 0, 0);
-            this.lblTitre.Name = "lblTitre";
-            this.lblTitre.Text = "Les clients de votre garage";
-            this.lblTitre.Font = new System.Drawing.Font("Segoe UI", 23F, System.Drawing.FontStyle.Bold);
+            // 
+            // lblTitre
+            // 
             this.lblTitre.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblTitre.ForeColor = System.Drawing.Color.FromArgb(25, 44, 52);
+            this.lblTitre.Font = new System.Drawing.Font("Segoe UI", 23F, System.Drawing.FontStyle.Bold);
+            this.lblTitre.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(44)))), ((int)(((byte)(52)))));
+            this.lblTitre.Location = new System.Drawing.Point(3, 19);
+            this.lblTitre.Name = "lblTitre";
+            this.lblTitre.Size = new System.Drawing.Size(1026, 42);
+            this.lblTitre.TabIndex = 1;
+            this.lblTitre.Text = "Les clients de votre garage";
             this.lblTitre.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.entete.Controls.Add(this.lblTitre, 0, 1);
-            this.lblSousTitre.Name = "lblSousTitre";
-            this.lblSousTitre.Text = "Coordonnées, propriétaires et accès à leurs véhicules.";
-            this.lblSousTitre.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
+            // 
+            // lblSousTitre
+            // 
             this.lblSousTitre.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblSousTitre.ForeColor = System.Drawing.Color.FromArgb(103, 120, 127);
+            this.lblSousTitre.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.lblSousTitre.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(103)))), ((int)(((byte)(120)))), ((int)(((byte)(127)))));
+            this.lblSousTitre.Location = new System.Drawing.Point(3, 61);
+            this.lblSousTitre.Name = "lblSousTitre";
+            this.lblSousTitre.Size = new System.Drawing.Size(1026, 31);
+            this.lblSousTitre.TabIndex = 2;
+            this.lblSousTitre.Text = "Coordonnées, propriétaires et accès à leurs véhicules.";
             this.lblSousTitre.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.entete.Controls.Add(this.lblSousTitre, 0, 2);
-            this.page.Controls.Add(this.entete, 0, 0);
-            this.lblEtat.Name = "lblEtat";
-            this.lblEtat.Text = "Prêt.";
-            this.lblEtat.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
+            // 
+            // lblEtat
+            // 
             this.lblEtat.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblEtat.ForeColor = System.Drawing.Color.FromArgb(103, 120, 127);
+            this.lblEtat.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblEtat.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(103)))), ((int)(((byte)(120)))), ((int)(((byte)(127)))));
+            this.lblEtat.Location = new System.Drawing.Point(27, 742);
+            this.lblEtat.Name = "lblEtat";
+            this.lblEtat.Size = new System.Drawing.Size(1026, 34);
+            this.lblEtat.TabIndex = 1;
+            this.lblEtat.Text = "Prêt.";
             this.lblEtat.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.page.Controls.Add(this.lblEtat, 0, 3);
-            this.Controls.Add(this.page);
-            this.outils.Name = "outils";
-            this.outils.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.outils.Margin = new System.Windows.Forms.Padding(0);
+            // 
+            // outils
+            // 
             this.outils.ColumnCount = 4;
-            this.outils.RowCount = 1;
             this.outils.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.outils.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 108F));
             this.outils.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 108F));
             this.outils.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 172F));
-            this.outils.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.txtRecherche.Name = "txtRecherche";
-            this.txtRecherche.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.txtRecherche.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtRecherche.MaxLength = 150;
-            this.txtRecherche.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtRecherche.AccessibleName = "Rechercher par nom, téléphone ou email";
-            this.txtRecherche.Dock = System.Windows.Forms.DockStyle.Top;
-            this.txtRecherche.Margin = new System.Windows.Forms.Padding(6);
-            this.txtRecherche.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtRecherche_KeyDown);
             this.outils.Controls.Add(this.txtRecherche, 0, 0);
-            this.btnRechercher.Name = "btnRechercher";
-            this.btnRechercher.Text = "Rechercher";
-            this.btnRechercher.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.btnRechercher.Size = new System.Drawing.Size(100, 38);
-            this.btnRechercher.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRechercher.FlatAppearance.BorderSize = 1;
-            this.btnRechercher.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(224, 232, 231);
-            this.btnRechercher.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.btnRechercher.ForeColor = System.Drawing.Color.FromArgb(25, 44, 52);
-            this.btnRechercher.Margin = new System.Windows.Forms.Padding(3);
-            this.btnRechercher.Click += new System.EventHandler(this.btnRechercher_Click);
             this.outils.Controls.Add(this.btnRechercher, 1, 0);
-            this.btnActualiser.Name = "btnActualiser";
-            this.btnActualiser.Text = "Actualiser";
-            this.btnActualiser.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.btnActualiser.Size = new System.Drawing.Size(100, 38);
-            this.btnActualiser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnActualiser.FlatAppearance.BorderSize = 1;
-            this.btnActualiser.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(224, 232, 231);
-            this.btnActualiser.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.btnActualiser.ForeColor = System.Drawing.Color.FromArgb(25, 44, 52);
-            this.btnActualiser.Margin = new System.Windows.Forms.Padding(3);
-            this.btnActualiser.Click += new System.EventHandler(this.btnActualiser_Click);
             this.outils.Controls.Add(this.btnActualiser, 2, 0);
-            this.page.Controls.Add(this.outils, 0, 1);
-            this.contenu.Name = "contenu";
-            this.contenu.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.contenu.Margin = new System.Windows.Forms.Padding(0);
+            this.outils.Controls.Add(this.chkArchives, 3, 0);
+            this.outils.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.outils.Location = new System.Drawing.Point(24, 116);
+            this.outils.Margin = new System.Windows.Forms.Padding(0);
+            this.outils.Name = "outils";
+            this.outils.RowCount = 1;
+            this.outils.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.outils.Size = new System.Drawing.Size(1032, 60);
+            this.outils.TabIndex = 2;
+            // 
+            // txtRecherche
+            // 
+            this.txtRecherche.AccessibleName = "Rechercher par nom, téléphone ou email";
+            this.txtRecherche.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtRecherche.Dock = System.Windows.Forms.DockStyle.Top;
+            this.txtRecherche.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtRecherche.Location = new System.Drawing.Point(6, 6);
+            this.txtRecherche.Margin = new System.Windows.Forms.Padding(6);
+            this.txtRecherche.MaxLength = 150;
+            this.txtRecherche.Name = "txtRecherche";
+            this.txtRecherche.Size = new System.Drawing.Size(632, 30);
+            this.txtRecherche.TabIndex = 0;
+            this.txtRecherche.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtRecherche_KeyDown);
+            // 
+            // btnRechercher
+            // 
+            this.btnRechercher.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.btnRechercher.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(232)))), ((int)(((byte)(231)))));
+            this.btnRechercher.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRechercher.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnRechercher.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(44)))), ((int)(((byte)(52)))));
+            this.btnRechercher.Location = new System.Drawing.Point(647, 3);
+            this.btnRechercher.Name = "btnRechercher";
+            this.btnRechercher.Size = new System.Drawing.Size(100, 38);
+            this.btnRechercher.TabIndex = 1;
+            this.btnRechercher.Text = "Rechercher";
+            this.btnRechercher.UseVisualStyleBackColor = false;
+            this.btnRechercher.Click += new System.EventHandler(this.btnRechercher_Click);
+            // 
+            // btnActualiser
+            // 
+            this.btnActualiser.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.btnActualiser.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(232)))), ((int)(((byte)(231)))));
+            this.btnActualiser.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnActualiser.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnActualiser.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(44)))), ((int)(((byte)(52)))));
+            this.btnActualiser.Location = new System.Drawing.Point(755, 3);
+            this.btnActualiser.Name = "btnActualiser";
+            this.btnActualiser.Size = new System.Drawing.Size(100, 38);
+            this.btnActualiser.TabIndex = 2;
+            this.btnActualiser.Text = "Actualiser";
+            this.btnActualiser.UseVisualStyleBackColor = false;
+            this.btnActualiser.Click += new System.EventHandler(this.btnActualiser_Click);
+            // 
+            // chkArchives
+            // 
+            this.chkArchives.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.chkArchives.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.chkArchives.Location = new System.Drawing.Point(866, 6);
+            this.chkArchives.Margin = new System.Windows.Forms.Padding(6);
+            this.chkArchives.Name = "chkArchives";
+            this.chkArchives.Size = new System.Drawing.Size(160, 48);
+            this.chkArchives.TabIndex = 3;
+            this.chkArchives.Text = "Inclure les archives";
+            this.chkArchives.CheckedChanged += new System.EventHandler(this.chkArchives_CheckedChanged);
+            // 
+            // contenu
+            // 
             this.contenu.ColumnCount = 2;
-            this.contenu.RowCount = 1;
             this.contenu.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 324F));
             this.contenu.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.contenu.Controls.Add(this.editeur, 0, 0);
+            this.contenu.Controls.Add(this.liste, 1, 0);
+            this.contenu.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.contenu.Location = new System.Drawing.Point(24, 176);
+            this.contenu.Margin = new System.Windows.Forms.Padding(0);
+            this.contenu.Name = "contenu";
+            this.contenu.RowCount = 1;
             this.contenu.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.editeur.Name = "editeur";
-            this.editeur.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.editeur.Margin = new System.Windows.Forms.Padding(0);
+            this.contenu.Size = new System.Drawing.Size(1032, 566);
+            this.contenu.TabIndex = 3;
+            // 
+            // editeur
+            // 
+            this.editeur.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.editeur.ColumnCount = 1;
-            this.editeur.RowCount = 3;
             this.editeur.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.editeur.Controls.Add(this.lblSelection, 0, 0);
+            this.editeur.Controls.Add(this.zoneChamps, 0, 1);
+            this.editeur.Controls.Add(this.actions, 0, 2);
+            this.editeur.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.editeur.Location = new System.Drawing.Point(0, 0);
+            this.editeur.Margin = new System.Windows.Forms.Padding(0);
+            this.editeur.Name = "editeur";
+            this.editeur.Padding = new System.Windows.Forms.Padding(16);
+            this.editeur.RowCount = 3;
             this.editeur.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 47F));
             this.editeur.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.editeur.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 140F));
-            this.editeur.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.editeur.Padding = new System.Windows.Forms.Padding(16);
-            this.lblSelection.Name = "lblSelection";
-            this.lblSelection.Text = "Nouveau client";
-            this.lblSelection.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.editeur.Size = new System.Drawing.Size(324, 566);
+            this.editeur.TabIndex = 0;
+            // 
+            // lblSelection
+            // 
             this.lblSelection.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblSelection.ForeColor = System.Drawing.Color.FromArgb(25, 44, 52);
+            this.lblSelection.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.lblSelection.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(44)))), ((int)(((byte)(52)))));
+            this.lblSelection.Location = new System.Drawing.Point(19, 16);
+            this.lblSelection.Name = "lblSelection";
+            this.lblSelection.Size = new System.Drawing.Size(286, 47);
+            this.lblSelection.TabIndex = 0;
+            this.lblSelection.Text = "Nouveau client";
             this.lblSelection.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.editeur.Controls.Add(this.lblSelection, 0, 0);
-            this.zoneChamps.Name = "zoneChamps";
-            this.zoneChamps.Dock = System.Windows.Forms.DockStyle.Fill;
+            // 
+            // zoneChamps
+            // 
             this.zoneChamps.AutoScroll = true;
-            this.champs.Name = "champs";
-            this.champs.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.champs.Margin = new System.Windows.Forms.Padding(0);
+            this.zoneChamps.Controls.Add(this.champs);
+            this.zoneChamps.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.zoneChamps.Location = new System.Drawing.Point(19, 66);
+            this.zoneChamps.Name = "zoneChamps";
+            this.zoneChamps.Size = new System.Drawing.Size(286, 341);
+            this.zoneChamps.TabIndex = 1;
+            // 
+            // champs
+            // 
             this.champs.ColumnCount = 1;
-            this.champs.RowCount = 10;
             this.champs.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.champs.Controls.Add(this.lblNom, 0, 0);
+            this.champs.Controls.Add(this.txtNom, 0, 1);
+            this.champs.Controls.Add(this.lblPrenom, 0, 2);
+            this.champs.Controls.Add(this.txtPrenom, 0, 3);
+            this.champs.Controls.Add(this.lblTelephone, 0, 4);
+            this.champs.Controls.Add(this.txtTelephone, 0, 5);
+            this.champs.Controls.Add(this.lblEmail, 0, 6);
+            this.champs.Controls.Add(this.txtEmail, 0, 7);
+            this.champs.Controls.Add(this.lblAdresse, 0, 8);
+            this.champs.Controls.Add(this.txtAdresse, 0, 9);
+            this.champs.Dock = System.Windows.Forms.DockStyle.Top;
+            this.champs.Location = new System.Drawing.Point(0, 0);
+            this.champs.Margin = new System.Windows.Forms.Padding(0);
+            this.champs.Name = "champs";
+            this.champs.RowCount = 10;
             this.champs.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 22F));
             this.champs.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 34F));
             this.champs.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 22F));
@@ -200,267 +314,322 @@
             this.champs.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 34F));
             this.champs.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 22F));
             this.champs.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 64F));
-            this.champs.Dock = System.Windows.Forms.DockStyle.Top;
-            this.champs.Height = 310;
-            this.lblNom.Name = "lblNom";
-            this.lblNom.Text = "NOM *";
-            this.lblNom.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
+            this.champs.Size = new System.Drawing.Size(286, 310);
+            this.champs.TabIndex = 0;
+            // 
+            // lblNom
+            // 
             this.lblNom.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblNom.ForeColor = System.Drawing.Color.FromArgb(103, 120, 127);
+            this.lblNom.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblNom.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(103)))), ((int)(((byte)(120)))), ((int)(((byte)(127)))));
+            this.lblNom.Location = new System.Drawing.Point(3, 0);
+            this.lblNom.Name = "lblNom";
+            this.lblNom.Size = new System.Drawing.Size(280, 22);
+            this.lblNom.TabIndex = 0;
+            this.lblNom.Text = "NOM *";
             this.lblNom.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.champs.Controls.Add(this.lblNom, 0, 0);
-            this.txtNom.Name = "txtNom";
-            this.txtNom.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.txtNom.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtNom.MaxLength = 100;
+            // 
+            // txtNom
+            // 
             this.txtNom.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.champs.Controls.Add(this.txtNom, 0, 1);
-            this.lblPrenom.Name = "lblPrenom";
-            this.lblPrenom.Text = "PRÉNOM *";
-            this.lblPrenom.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
+            this.txtNom.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.txtNom.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtNom.Location = new System.Drawing.Point(3, 25);
+            this.txtNom.MaxLength = 100;
+            this.txtNom.Name = "txtNom";
+            this.txtNom.Size = new System.Drawing.Size(280, 30);
+            this.txtNom.TabIndex = 1;
+            // 
+            // lblPrenom
+            // 
             this.lblPrenom.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblPrenom.ForeColor = System.Drawing.Color.FromArgb(103, 120, 127);
+            this.lblPrenom.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblPrenom.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(103)))), ((int)(((byte)(120)))), ((int)(((byte)(127)))));
+            this.lblPrenom.Location = new System.Drawing.Point(3, 56);
+            this.lblPrenom.Name = "lblPrenom";
+            this.lblPrenom.Size = new System.Drawing.Size(280, 22);
+            this.lblPrenom.TabIndex = 2;
+            this.lblPrenom.Text = "PRÉNOM *";
             this.lblPrenom.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.champs.Controls.Add(this.lblPrenom, 0, 2);
-            this.txtPrenom.Name = "txtPrenom";
-            this.txtPrenom.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.txtPrenom.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtPrenom.MaxLength = 100;
+            // 
+            // txtPrenom
+            // 
             this.txtPrenom.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.champs.Controls.Add(this.txtPrenom, 0, 3);
-            this.lblTelephone.Name = "lblTelephone";
-            this.lblTelephone.Text = "TÉLÉPHONE *";
-            this.lblTelephone.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
+            this.txtPrenom.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.txtPrenom.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtPrenom.Location = new System.Drawing.Point(3, 81);
+            this.txtPrenom.MaxLength = 100;
+            this.txtPrenom.Name = "txtPrenom";
+            this.txtPrenom.Size = new System.Drawing.Size(280, 30);
+            this.txtPrenom.TabIndex = 3;
+            // 
+            // lblTelephone
+            // 
             this.lblTelephone.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblTelephone.ForeColor = System.Drawing.Color.FromArgb(103, 120, 127);
+            this.lblTelephone.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblTelephone.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(103)))), ((int)(((byte)(120)))), ((int)(((byte)(127)))));
+            this.lblTelephone.Location = new System.Drawing.Point(3, 112);
+            this.lblTelephone.Name = "lblTelephone";
+            this.lblTelephone.Size = new System.Drawing.Size(280, 22);
+            this.lblTelephone.TabIndex = 4;
+            this.lblTelephone.Text = "TÉLÉPHONE *";
             this.lblTelephone.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.champs.Controls.Add(this.lblTelephone, 0, 4);
-            this.txtTelephone.Name = "txtTelephone";
-            this.txtTelephone.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.txtTelephone.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtTelephone.MaxLength = 20;
+            // 
+            // txtTelephone
+            // 
             this.txtTelephone.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.champs.Controls.Add(this.txtTelephone, 0, 5);
-            this.lblEmail.Name = "lblEmail";
-            this.lblEmail.Text = "EMAIL";
-            this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
+            this.txtTelephone.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.txtTelephone.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtTelephone.Location = new System.Drawing.Point(3, 137);
+            this.txtTelephone.MaxLength = 20;
+            this.txtTelephone.Name = "txtTelephone";
+            this.txtTelephone.Size = new System.Drawing.Size(280, 30);
+            this.txtTelephone.TabIndex = 5;
+            // 
+            // lblEmail
+            // 
             this.lblEmail.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblEmail.ForeColor = System.Drawing.Color.FromArgb(103, 120, 127);
+            this.lblEmail.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblEmail.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(103)))), ((int)(((byte)(120)))), ((int)(((byte)(127)))));
+            this.lblEmail.Location = new System.Drawing.Point(3, 168);
+            this.lblEmail.Name = "lblEmail";
+            this.lblEmail.Size = new System.Drawing.Size(280, 22);
+            this.lblEmail.TabIndex = 6;
+            this.lblEmail.Text = "EMAIL";
             this.lblEmail.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.champs.Controls.Add(this.lblEmail, 0, 6);
-            this.txtEmail.Name = "txtEmail";
-            this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.txtEmail.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtEmail.MaxLength = 150;
+            // 
+            // txtEmail
+            // 
             this.txtEmail.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.champs.Controls.Add(this.txtEmail, 0, 7);
-            this.lblAdresse.Name = "lblAdresse";
-            this.lblAdresse.Text = "ADRESSE";
-            this.lblAdresse.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
+            this.txtEmail.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.txtEmail.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtEmail.Location = new System.Drawing.Point(3, 193);
+            this.txtEmail.MaxLength = 150;
+            this.txtEmail.Name = "txtEmail";
+            this.txtEmail.Size = new System.Drawing.Size(280, 30);
+            this.txtEmail.TabIndex = 7;
+            // 
+            // lblAdresse
+            // 
             this.lblAdresse.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblAdresse.ForeColor = System.Drawing.Color.FromArgb(103, 120, 127);
+            this.lblAdresse.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblAdresse.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(103)))), ((int)(((byte)(120)))), ((int)(((byte)(127)))));
+            this.lblAdresse.Location = new System.Drawing.Point(3, 224);
+            this.lblAdresse.Name = "lblAdresse";
+            this.lblAdresse.Size = new System.Drawing.Size(280, 22);
+            this.lblAdresse.TabIndex = 8;
+            this.lblAdresse.Text = "ADRESSE";
             this.lblAdresse.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.champs.Controls.Add(this.lblAdresse, 0, 8);
-            this.txtAdresse.Name = "txtAdresse";
-            this.txtAdresse.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.txtAdresse.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.txtAdresse.MaxLength = 250;
+            // 
+            // txtAdresse
+            // 
             this.txtAdresse.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtAdresse.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.txtAdresse.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.txtAdresse.Location = new System.Drawing.Point(3, 249);
+            this.txtAdresse.MaxLength = 250;
             this.txtAdresse.Multiline = true;
-            this.champs.Controls.Add(this.txtAdresse, 0, 9);
-            this.zoneChamps.Controls.Add(this.champs);
-            this.editeur.Controls.Add(this.zoneChamps, 0, 1);
-            this.actions.Name = "actions";
-            this.actions.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnNouveau.Name = "btnNouveau";
-            this.btnNouveau.Text = "Nouveau";
-            this.btnNouveau.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.btnNouveau.Size = new System.Drawing.Size(132, 38);
-            this.btnNouveau.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnNouveau.FlatAppearance.BorderSize = 1;
-            this.btnNouveau.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(224, 232, 231);
-            this.btnNouveau.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.btnNouveau.ForeColor = System.Drawing.Color.FromArgb(25, 44, 52);
-            this.btnNouveau.Margin = new System.Windows.Forms.Padding(3);
-            this.btnNouveau.Click += new System.EventHandler(this.btnNouveau_Click);
+            this.txtAdresse.Name = "txtAdresse";
+            this.txtAdresse.Size = new System.Drawing.Size(280, 58);
+            this.txtAdresse.TabIndex = 9;
+            // 
+            // actions
+            // 
             this.actions.Controls.Add(this.btnNouveau);
-            this.btnAjouter.Name = "btnAjouter";
-            this.btnAjouter.Text = "Enregistrer";
-            this.btnAjouter.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.btnAjouter.Size = new System.Drawing.Size(132, 38);
-            this.btnAjouter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAjouter.FlatAppearance.BorderSize = 0;
-            this.btnAjouter.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(224, 232, 231);
-            this.btnAjouter.BackColor = System.Drawing.Color.FromArgb(18, 119, 98);
-            this.btnAjouter.ForeColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.btnAjouter.Margin = new System.Windows.Forms.Padding(3);
-            this.btnAjouter.Click += new System.EventHandler(this.btnAjouter_Click);
             this.actions.Controls.Add(this.btnAjouter);
-            this.btnModifier.Name = "btnModifier";
-            this.btnModifier.Text = "Modifier";
-            this.btnModifier.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.btnModifier.Size = new System.Drawing.Size(132, 38);
-            this.btnModifier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnModifier.FlatAppearance.BorderSize = 1;
-            this.btnModifier.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(224, 232, 231);
-            this.btnModifier.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.btnModifier.ForeColor = System.Drawing.Color.FromArgb(25, 44, 52);
-            this.btnModifier.Margin = new System.Windows.Forms.Padding(3);
-            this.btnModifier.Click += new System.EventHandler(this.btnModifier_Click);
-            this.btnModifier.Enabled = false;
             this.actions.Controls.Add(this.btnModifier);
-            this.btnSupprimer.Name = "btnSupprimer";
-            this.btnSupprimer.Text = "Archiver";
-            this.btnSupprimer.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.btnSupprimer.Size = new System.Drawing.Size(132, 38);
-            this.btnSupprimer.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSupprimer.FlatAppearance.BorderSize = 1;
-            this.btnSupprimer.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(224, 232, 231);
-            this.btnSupprimer.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.btnSupprimer.ForeColor = System.Drawing.Color.FromArgb(176, 61, 62);
-            this.btnSupprimer.Margin = new System.Windows.Forms.Padding(3);
-            this.btnSupprimer.Click += new System.EventHandler(this.btnSupprimer_Click);
-            this.btnSupprimer.Enabled = false;
             this.actions.Controls.Add(this.btnSupprimer);
-            this.btnVehiculesClient.Name = "btnVehiculesClient";
-            this.btnVehiculesClient.Text = "Voir ses véhicules";
-            this.btnVehiculesClient.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular);
-            this.btnVehiculesClient.Size = new System.Drawing.Size(270, 38);
-            this.btnVehiculesClient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnVehiculesClient.FlatAppearance.BorderSize = 1;
-            this.btnVehiculesClient.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(224, 232, 231);
-            this.btnVehiculesClient.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.btnVehiculesClient.ForeColor = System.Drawing.Color.FromArgb(25, 44, 52);
-            this.btnVehiculesClient.Margin = new System.Windows.Forms.Padding(3);
-            this.btnVehiculesClient.Click += new System.EventHandler(this.btnVehiculesClient_Click);
-            this.btnVehiculesClient.Enabled = false;
             this.actions.Controls.Add(this.btnVehiculesClient);
-            this.editeur.Controls.Add(this.actions, 0, 2);
-            this.contenu.Controls.Add(this.editeur, 0, 0);
-            this.liste.Name = "liste";
-            this.liste.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.liste.Margin = new System.Windows.Forms.Padding(0);
+            this.actions.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.actions.Location = new System.Drawing.Point(19, 413);
+            this.actions.Name = "actions";
+            this.actions.Size = new System.Drawing.Size(286, 134);
+            this.actions.TabIndex = 2;
+            // 
+            // btnNouveau
+            // 
+            this.btnNouveau.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.btnNouveau.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(232)))), ((int)(((byte)(231)))));
+            this.btnNouveau.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnNouveau.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnNouveau.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(44)))), ((int)(((byte)(52)))));
+            this.btnNouveau.Location = new System.Drawing.Point(3, 3);
+            this.btnNouveau.Name = "btnNouveau";
+            this.btnNouveau.Size = new System.Drawing.Size(132, 38);
+            this.btnNouveau.TabIndex = 0;
+            this.btnNouveau.Text = "Nouveau";
+            this.btnNouveau.UseVisualStyleBackColor = false;
+            this.btnNouveau.Click += new System.EventHandler(this.btnNouveau_Click);
+            // 
+            // btnAjouter
+            // 
+            this.btnAjouter.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(119)))), ((int)(((byte)(98)))));
+            this.btnAjouter.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(232)))), ((int)(((byte)(231)))));
+            this.btnAjouter.FlatAppearance.BorderSize = 0;
+            this.btnAjouter.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnAjouter.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnAjouter.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.btnAjouter.Location = new System.Drawing.Point(141, 3);
+            this.btnAjouter.Name = "btnAjouter";
+            this.btnAjouter.Size = new System.Drawing.Size(132, 38);
+            this.btnAjouter.TabIndex = 1;
+            this.btnAjouter.Text = "Enregistrer";
+            this.btnAjouter.UseVisualStyleBackColor = false;
+            this.btnAjouter.Click += new System.EventHandler(this.btnAjouter_Click);
+            // 
+            // btnModifier
+            // 
+            this.btnModifier.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.btnModifier.Enabled = false;
+            this.btnModifier.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(232)))), ((int)(((byte)(231)))));
+            this.btnModifier.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnModifier.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnModifier.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(44)))), ((int)(((byte)(52)))));
+            this.btnModifier.Location = new System.Drawing.Point(3, 47);
+            this.btnModifier.Name = "btnModifier";
+            this.btnModifier.Size = new System.Drawing.Size(132, 38);
+            this.btnModifier.TabIndex = 2;
+            this.btnModifier.Text = "Modifier";
+            this.btnModifier.UseVisualStyleBackColor = false;
+            this.btnModifier.Click += new System.EventHandler(this.btnModifier_Click);
+            // 
+            // btnSupprimer
+            // 
+            this.btnSupprimer.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.btnSupprimer.Enabled = false;
+            this.btnSupprimer.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(232)))), ((int)(((byte)(231)))));
+            this.btnSupprimer.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSupprimer.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnSupprimer.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(176)))), ((int)(((byte)(61)))), ((int)(((byte)(62)))));
+            this.btnSupprimer.Location = new System.Drawing.Point(141, 47);
+            this.btnSupprimer.Name = "btnSupprimer";
+            this.btnSupprimer.Size = new System.Drawing.Size(132, 38);
+            this.btnSupprimer.TabIndex = 3;
+            this.btnSupprimer.Text = "Archiver";
+            this.btnSupprimer.UseVisualStyleBackColor = false;
+            this.btnSupprimer.Click += new System.EventHandler(this.btnSupprimer_Click);
+            // 
+            // btnVehiculesClient
+            // 
+            this.btnVehiculesClient.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            this.btnVehiculesClient.Enabled = false;
+            this.btnVehiculesClient.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(232)))), ((int)(((byte)(231)))));
+            this.btnVehiculesClient.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnVehiculesClient.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnVehiculesClient.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(44)))), ((int)(((byte)(52)))));
+            this.btnVehiculesClient.Location = new System.Drawing.Point(3, 91);
+            this.btnVehiculesClient.Name = "btnVehiculesClient";
+            this.btnVehiculesClient.Size = new System.Drawing.Size(270, 38);
+            this.btnVehiculesClient.TabIndex = 4;
+            this.btnVehiculesClient.Text = "Voir ses véhicules";
+            this.btnVehiculesClient.UseVisualStyleBackColor = false;
+            this.btnVehiculesClient.Click += new System.EventHandler(this.btnVehiculesClient_Click);
+            // 
+            // liste
+            // 
+            this.liste.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.liste.ColumnCount = 1;
-            this.liste.RowCount = 3;
             this.liste.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.liste.Controls.Add(this.lblListe, 0, 0);
+            this.liste.Controls.Add(this.lblCompteur, 0, 1);
+            this.liste.Controls.Add(this.grilleClients, 0, 2);
+            this.liste.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.liste.Location = new System.Drawing.Point(340, 0);
+            this.liste.Margin = new System.Windows.Forms.Padding(16, 0, 0, 0);
+            this.liste.Name = "liste";
+            this.liste.Padding = new System.Windows.Forms.Padding(14);
+            this.liste.RowCount = 3;
             this.liste.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
             this.liste.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 28F));
             this.liste.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.liste.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.liste.Padding = new System.Windows.Forms.Padding(14);
-            this.liste.Margin = new System.Windows.Forms.Padding(16, 0, 0, 0);
-            this.lblListe.Name = "lblListe";
-            this.lblListe.Text = "Répertoire clients";
-            this.lblListe.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.liste.Size = new System.Drawing.Size(692, 566);
+            this.liste.TabIndex = 1;
+            // 
+            // lblListe
+            // 
             this.lblListe.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblListe.ForeColor = System.Drawing.Color.FromArgb(25, 44, 52);
+            this.lblListe.Font = new System.Drawing.Font("Segoe UI", 13F, System.Drawing.FontStyle.Bold);
+            this.lblListe.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(44)))), ((int)(((byte)(52)))));
+            this.lblListe.Location = new System.Drawing.Point(17, 14);
+            this.lblListe.Name = "lblListe";
+            this.lblListe.Size = new System.Drawing.Size(658, 32);
+            this.lblListe.TabIndex = 0;
+            this.lblListe.Text = "Répertoire clients";
             this.lblListe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.liste.Controls.Add(this.lblListe, 0, 0);
-            this.lblCompteur.Name = "lblCompteur";
-            this.lblCompteur.Text = "Sélectionnez une ligne pour ouvrir sa fiche.";
-            this.lblCompteur.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
+            // 
+            // lblCompteur
+            // 
             this.lblCompteur.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblCompteur.ForeColor = System.Drawing.Color.FromArgb(103, 120, 127);
+            this.lblCompteur.Font = new System.Drawing.Font("Segoe UI", 9F);
+            this.lblCompteur.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(103)))), ((int)(((byte)(120)))), ((int)(((byte)(127)))));
+            this.lblCompteur.Location = new System.Drawing.Point(17, 46);
+            this.lblCompteur.Name = "lblCompteur";
+            this.lblCompteur.Size = new System.Drawing.Size(658, 28);
+            this.lblCompteur.TabIndex = 1;
+            this.lblCompteur.Text = "Sélectionnez une ligne pour ouvrir sa fiche.";
             this.lblCompteur.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.liste.Controls.Add(this.lblCompteur, 0, 1);
-            this.grilleClients.Name = "grilleClients";
-            this.grilleClients.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.grilleClients.AutoGenerateColumns = false;
-            this.grilleClients.ReadOnly = true;
+            // 
+            // grilleClients
+            // 
             this.grilleClients.AllowUserToAddRows = false;
             this.grilleClients.AllowUserToDeleteRows = false;
             this.grilleClients.AllowUserToResizeRows = false;
-            this.grilleClients.MultiSelect = false;
-            this.grilleClients.RowHeadersVisible = false;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(247)))), ((int)(((byte)(247)))));
+            this.grilleClients.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            this.grilleClients.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.grilleClients.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
             this.grilleClients.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.grilleClients.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
-            this.grilleClients.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.grilleClients.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.grilleClients.EnableHeadersVisualStyles = false;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(247)))), ((int)(((byte)(247)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10F);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(103)))), ((int)(((byte)(120)))), ((int)(((byte)(127)))));
+            this.grilleClients.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.grilleClients.ColumnHeadersHeight = 40;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(255)))), ((int)(((byte)(255)))));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(44)))), ((int)(((byte)(52)))));
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(233)))), ((int)(((byte)(246)))), ((int)(((byte)(240)))));
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(119)))), ((int)(((byte)(98)))));
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.grilleClients.DefaultCellStyle = dataGridViewCellStyle3;
+            this.grilleClients.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.grilleClients.EnableHeadersVisualStyles = false;
+            this.grilleClients.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(232)))), ((int)(((byte)(231)))));
+            this.grilleClients.Location = new System.Drawing.Point(17, 77);
+            this.grilleClients.MultiSelect = false;
+            this.grilleClients.Name = "grilleClients";
+            this.grilleClients.ReadOnly = true;
+            this.grilleClients.RowHeadersVisible = false;
+            this.grilleClients.RowHeadersWidth = 51;
             this.grilleClients.RowTemplate.Height = 38;
-            this.grilleClients.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.grilleClients.BackgroundColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            this.grilleClients.GridColor = System.Drawing.Color.FromArgb(224, 232, 231);
-            grilleClientsEntete.BackColor = System.Drawing.Color.FromArgb(244, 247, 247);
-            grilleClientsEntete.ForeColor = System.Drawing.Color.FromArgb(103, 120, 127);
-            grilleClientsEntete.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.grilleClients.ColumnHeadersDefaultCellStyle = grilleClientsEntete;
-            grilleClientsCellules.BackColor = System.Drawing.Color.FromArgb(255, 255, 255);
-            grilleClientsCellules.ForeColor = System.Drawing.Color.FromArgb(25, 44, 52);
-            grilleClientsCellules.SelectionBackColor = System.Drawing.Color.FromArgb(233, 246, 240);
-            grilleClientsCellules.SelectionForeColor = System.Drawing.Color.FromArgb(18, 119, 98);
-            grilleClientsCellules.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.grilleClients.DefaultCellStyle = grilleClientsCellules;
-            grilleClientsAlternance.BackColor = System.Drawing.Color.FromArgb(244, 247, 247);
-            this.grilleClients.AlternatingRowsDefaultCellStyle = grilleClientsAlternance;
-            this.grilleClientsColIdClient.Name = "grilleClientsColIdClient";
-            this.grilleClientsColIdClient.HeaderText = "N°";
-            this.grilleClientsColIdClient.DataPropertyName = "IdClient";
-            this.grilleClientsColIdClient.FillWeight = 45F;
-            this.grilleClientsColIdClient.MinimumWidth = 45;
-            this.grilleClientsColIdClient.ReadOnly = true;
-            this.grilleClients.Columns.Add(this.grilleClientsColIdClient);
-            this.grilleClientsColNom.Name = "grilleClientsColNom";
-            this.grilleClientsColNom.HeaderText = "Nom";
-            this.grilleClientsColNom.DataPropertyName = "Nom";
-            this.grilleClientsColNom.FillWeight = 90F;
-            this.grilleClientsColNom.MinimumWidth = 85;
-            this.grilleClientsColNom.ReadOnly = true;
-            this.grilleClients.Columns.Add(this.grilleClientsColNom);
-            this.grilleClientsColPrenom.Name = "grilleClientsColPrenom";
-            this.grilleClientsColPrenom.HeaderText = "Prénom";
-            this.grilleClientsColPrenom.DataPropertyName = "Prenom";
-            this.grilleClientsColPrenom.FillWeight = 90F;
-            this.grilleClientsColPrenom.MinimumWidth = 85;
-            this.grilleClientsColPrenom.ReadOnly = true;
-            this.grilleClients.Columns.Add(this.grilleClientsColPrenom);
-            this.grilleClientsColTelephone.Name = "grilleClientsColTelephone";
-            this.grilleClientsColTelephone.HeaderText = "Téléphone";
-            this.grilleClientsColTelephone.DataPropertyName = "Telephone";
-            this.grilleClientsColTelephone.FillWeight = 110F;
-            this.grilleClientsColTelephone.MinimumWidth = 105;
-            this.grilleClientsColTelephone.ReadOnly = true;
-            this.grilleClients.Columns.Add(this.grilleClientsColTelephone);
-            this.grilleClientsColEmail.Name = "grilleClientsColEmail";
-            this.grilleClientsColEmail.HeaderText = "Email";
-            this.grilleClientsColEmail.DataPropertyName = "Email";
-            this.grilleClientsColEmail.FillWeight = 155F;
-            this.grilleClientsColEmail.MinimumWidth = 165;
-            this.grilleClientsColEmail.ReadOnly = true;
-            this.grilleClients.Columns.Add(this.grilleClientsColEmail);
-            this.grilleClientsColDateCreation.Name = "grilleClientsColDateCreation";
-            this.grilleClientsColDateCreation.HeaderText = "Créé le";
-            this.grilleClientsColDateCreation.DataPropertyName = "DateCreation";
-            this.grilleClientsColDateCreation.FillWeight = 95F;
-            this.grilleClientsColDateCreation.MinimumWidth = 85;
-            this.grilleClientsColDateCreation.ReadOnly = true;
-            this.grilleClientsColDateCreation.DefaultCellStyle.Format = "dd/MM/yyyy";
-            this.grilleClients.Columns.Add(this.grilleClientsColDateCreation);
-            this.grilleClientsColEtat.Name = "grilleClientsColEtat";
-            this.grilleClientsColEtat.HeaderText = "État";
-            this.grilleClientsColEtat.DataPropertyName = "Etat";
-            this.grilleClientsColEtat.FillWeight = 80F;
-            this.grilleClientsColEtat.MinimumWidth = 80;
-            this.grilleClientsColEtat.ReadOnly = true;
-            this.grilleClients.Columns.Add(this.grilleClientsColEtat);
+            this.grilleClients.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.grilleClients.Size = new System.Drawing.Size(658, 472);
+            this.grilleClients.TabIndex = 2;
             this.grilleClients.SelectionChanged += new System.EventHandler(this.grilleClients_SelectionChanged);
-            this.liste.Controls.Add(this.grilleClients, 0, 2);
-            this.contenu.Controls.Add(this.liste, 1, 0);
-            this.page.Controls.Add(this.contenu, 0, 2);
-            this.chkArchives.Name = "chkArchives";
-            this.chkArchives.Text = "Inclure les archives";
-            this.chkArchives.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.chkArchives.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular);
-            this.chkArchives.Margin = new System.Windows.Forms.Padding(6);
-            this.chkArchives.CheckedChanged += new System.EventHandler(this.chkArchives_CheckedChanged);
-            this.outils.Controls.Add(this.chkArchives, 3, 0);
-            this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
+            // 
+            // ClientView
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 23F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.Controls.Add(this.page);
             this.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.Size = new System.Drawing.Size(1080, 800);
             this.Name = "ClientView";
+            this.Size = new System.Drawing.Size(1080, 800);
+            this.page.ResumeLayout(false);
+            this.entete.ResumeLayout(false);
+            this.outils.ResumeLayout(false);
+            this.outils.PerformLayout();
+            this.contenu.ResumeLayout(false);
+            this.editeur.ResumeLayout(false);
+            this.zoneChamps.ResumeLayout(false);
+            this.champs.ResumeLayout(false);
+            this.champs.PerformLayout();
+            this.actions.ResumeLayout(false);
+            this.liste.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.grilleClients)).EndInit();
             this.ResumeLayout(false);
+
         }
         #endregion
         private System.Windows.Forms.TableLayoutPanel page;

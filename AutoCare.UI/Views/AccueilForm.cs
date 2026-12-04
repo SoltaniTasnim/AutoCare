@@ -22,7 +22,7 @@ namespace AutoCare.UI.Views
         private string dernierBilanEmails;
         private SessionUtilisateur session;
         private Control pageCourante;
-        private float largeurNavigation = 210F;
+        private float largeurNavigation = 240F;
         public AccueilForm() : this(true)
         {
         }
@@ -33,8 +33,6 @@ namespace AutoCare.UI.Views
             serviceEmails = emails ?? new ServiceNotifications();
             InitializeComponent();
             AutoCare.UI.Presentation.StyleApplication.Appliquer(this);
-            zoneNavigation.SizeChanged += (sender, evenement) => AjusterHauteurNavigation();
-            AjusterHauteurNavigation();
             if (components == null)
                 components = new Container();
             minuterieEmails = new System.Windows.Forms.Timer(components)
@@ -43,17 +41,6 @@ namespace AutoCare.UI.Views
             };
             minuterieEmails.Tick += async (sender, evenement) => await TraiterEmailsAutomatiquesAsync();
             FormClosing += (sender, evenement) => ArreterEmailsAutomatiques();
-        }
-
-        private void AjusterHauteurNavigation()
-        {
-            // Le panneau parent défile ; le tableau intérieur garde toute la place nécessaire à ses boutons.
-            // Sur une grande fenêtre, la ligne souple maintient le pied du menu en bas.
-            int hauteur = Math.Max(0, zoneNavigation.ClientSize.Height);
-            if (barreLaterale.MinimumSize.Height != hauteur)
-            {
-                barreLaterale.MinimumSize = new Size(0, hauteur);
-            }
         }
 
         private void AccueilForm_Shown(object sender, EventArgs e)
@@ -194,6 +181,7 @@ namespace AutoCare.UI.Views
         private void ConfigurerNavigation(bool estGarage)
         {
             barreLaterale.SuspendLayout();
+            liensNavigation.SuspendLayout();
             try
             {
                 barreLaterale.Visible = true;
@@ -202,12 +190,10 @@ namespace AutoCare.UI.Views
                 {
                     bool reserveGarage = boutons[index] == btnClients || boutons[index] == btnComptes || boutons[index] == btnMecaniciens || boutons[index] == btnPlanning || boutons[index] == btnPieces || boutons[index] == btnParametres;
                     boutons[index].Visible = estGarage || !reserveGarage;
-                    // AutoSize respecte la police, les marges et la hauteur minimale déjà mises à l’échelle.
-                    // Une ligne masquée ne garde pas de place dans le menu client.
-                    barreLaterale.RowStyles[index + 2].SizeType = SizeType.AutoSize;
-                    barreLaterale.RowStyles[index + 2].Height = 0;
                 }
 
+                lblGroupeClients.Text = estGarage ? "CLIENTS ET VÉHICULES" : "MES VÉHICULES";
+                lblGroupeAtelier.Text = estGarage ? "ATELIER" : "RENDEZ-VOUS ET TRAVAUX";
                 btnTableau.Text = estGarage ? "Tableau de bord" : "Mon espace";
                 btnVehicules.Text = estGarage ? "Véhicules" : "Mes véhicules";
                 btnRendezVous.Text = estGarage ? "Rendez-vous" : "Mes rendez-vous";
@@ -217,6 +203,7 @@ namespace AutoCare.UI.Views
             }
             finally
             {
+                liensNavigation.ResumeLayout(true);
                 barreLaterale.ResumeLayout(true);
             }
         }
